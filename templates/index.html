@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Habit Tracker</title>
+
+    <!-- Flask static path -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <h1>Personal Habit Tracker</h1>
+    <p>Smart Habit Tracking & Motivation System</p>
+</header>
+
+<main class="container">
+
+    <section class="card about">
+        <h2>About</h2>
+        <p>
+            Personal Habit Tracker helps you monitor daily habits such as studying,
+            hydration, physical activity, and meals. Based on your inputs, the system
+            provides smart AI-powered suggestions to improve your lifestyle.
+        </p>
+    </section>
+
+    <section class="card habits">
+        <h2>Daily Habit Tracker</h2>
+
+        <div class="habit-grid">
+            <div class="habit">
+                <label>📚 Study Hours</label>
+                <input type="number" id="study" placeholder="e.g. 3">
+            </div>
+
+            <div class="habit">
+                <label>💧 Water (Glasses)</label>
+                <input type="number" id="water" placeholder="e.g. 8">
+            </div>
+
+            <div class="habit">
+                <label>👣 Steps Walked</label>
+                <input type="number" id="steps" placeholder="e.g. 5000">
+            </div>
+
+            <div class="habit">
+                <label>🥗 Meals Taken</label>
+                <input type="number" id="meals" placeholder="e.g. 3">
+            </div>
+        </div>
+
+        <button class="btn" onclick="getAISuggestions()">Get AI Suggestions</button>
+    </section>
+
+    <section class="card output hidden" id="aiOutput">
+        <h2>AI Suggestions</h2>
+        <p id="result"></p>
+    </section>
+
+</main>
+
+<footer>
+    <p>Mini Project | Personal Habit Tracker | CSE - Machine Learning</p>
+</footer>
+
+<!-- Flask static path -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
